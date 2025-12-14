@@ -60,6 +60,8 @@
 #include <poll.h>
 #endif /* HAVE_POLL_H */
 
+#include <lwip/sockets.h>
+
 #include "iperf.h"
 #include "iperf_util.h"
 #include "net.h"

@@ -8,13 +8,13 @@
 #define HAVE_CLOCK_NANOSLEEP 1
 
 /* Define to 1 if you have the 'cpuset_setaffinity' function. */
-#define HAVE_CPUSET_SETAFFINITY 1
+// #define HAVE_CPUSET_SETAFFINITY 1
 
 /* Have CPU affinity support. */
 #define HAVE_CPU_AFFINITY 1
 
 /* Define to 1 if you have the 'daemon' function. */
-#define HAVE_DAEMON 1
+// #define HAVE_DAEMON 1
 
 /* Define to 1 if you have the <dlfcn.h> header file. */
 #define HAVE_DLFCN_H 1
@@ -29,7 +29,7 @@
 /* #undef HAVE_FLOWLABEL */
 
 /* Define to 1 if you have the 'getline' function. */
-#define HAVE_GETLINE 1
+// #define HAVE_GETLINE 1
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #define HAVE_INTTYPES_H 1
@@ -59,7 +59,7 @@
 #define HAVE_NETINET_SCTP_H 1
 
 /* Define to 1 if you have the <poll.h> header file. */
-#define HAVE_POLL_H 1
+// #define HAVE_POLL_H 1
 
 /* Define if you have POSIX threads libraries and header files. */
 #define HAVE_PTHREAD 1
@@ -68,10 +68,10 @@
 #define HAVE_PTHREAD_PRIO_INHERIT 1
 
 /* Define to 1 if you have the 'sched_setaffinity' function. */
-#define HAVE_SCHED_SETAFFINITY 1
+// #define HAVE_SCHED_SETAFFINITY 1
 
 /* Have SCTP support. */
-#define HAVE_SCTP_H 1
+// #define HAVE_SCTP_H 1
 
 /* Define to 1 if you have the 'sendfile' function. */
 #define HAVE_SENDFILE 1
@@ -86,7 +86,7 @@
 #define HAVE_SO_MAX_PACING_RATE 1
 
 /* OpenSSL Is Available */
-#define HAVE_SSL 1
+// #define HAVE_SSL 1
 
 /* Define to 1 if you have the <stdatomic.h> header file. */
 #define HAVE_STDATOMIC_H 1

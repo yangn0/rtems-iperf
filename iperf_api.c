@@ -4632,21 +4632,23 @@ iperf_new_stream(struct iperf_test *test, int s, int sender)
 
     memset(sp->result, 0, sizeof(struct iperf_stream_result));
     TAILQ_INIT(&sp->result->interval_results);
-
+#ifdef __rtems__
+    mkdir("/tmp",S_IRWXU);
+#endif
     /* Create and randomize the buffer */
-    sp->buffer_fd = mkstemp(template);
+    sp->buffer_fd = shm_open(template, O_CREAT | O_RDWR, 0644);
     if (sp->buffer_fd == -1) {
         i_errno = IECREATESTREAM;
         free(sp->result);
         free(sp);
         return NULL;
     }
-    if (unlink(template) < 0) {
-        i_errno = IECREATESTREAM;
-        free(sp->result);
-        free(sp);
-        return NULL;
-    }
+    // if (unlink(template) < 0) {
+    //     i_errno = IECREATESTREAM;
+    //     free(sp->result);
+    //     free(sp);
+    //     return NULL;
+    // }
     if (ftruncate(sp->buffer_fd, test->settings->blksize) < 0) {
         i_errno = IECREATESTREAM;
         free(sp->result);

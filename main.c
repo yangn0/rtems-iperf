@@ -24,6 +24,11 @@
  * This code is distributed under a BSD style license, see the LICENSE
  * file for complete information.
  */
+// #ifdef __rtems__
+// #define __need_getopt_newlib
+// #include <getopt.h>
+// #include <machine/rtems-bsd-commands.h>
+// #endif /* __rtems__ */
 #include "iperf_config.h"
 
 #include <stdio.h>
@@ -50,10 +55,39 @@
 
 static int run(struct iperf_test *test);
 
+#ifdef __rtems__
+int
+main(int argc, char **argv);
+static void *iperf_task()
+{	
+	char *argv[] = {
+		"iperf3",
+        "-s",
+        // "-c",
+        // "192.168.100.1",
+        // "-d",
+        // "4",
+		NULL
+	};
+    #define RTEMS_BSD_ARGC(array) (sizeof(array) / sizeof((array)[0]) - 1)
+	main(RTEMS_BSD_ARGC(argv), argv);
+	return 0;
+}
 
+void iperf_start(){
+	// pthread_t ntid;
+	// pthread_attr_t attr;
+	// (void) pthread_attr_init(&attr);
+	// pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
+    // pthread_attr_setschedpolicy(&attr, SCHED_RR);
+	// pthread_create(&ntid, &attr, iperf_task, NULL);
+	// pthread_detach(ntid);
+    iperf_task();
+}
+#endif
 /**************************************************************************/
 int
-iperf_main(int argc, char **argv)
+main(int argc, char **argv)
 {
     struct iperf_test *test;
 

@@ -60,6 +60,15 @@ int readentropy(void *out, size_t outsize)
     static FILE *frandom;
     static const char rndfile[] = "/dev/urandom";
 
+#ifdef __rtems__
+    int i;
+    char *p = malloc(outsize);
+    for(i=0;i<outsize;i++){
+        char u=i%10;
+        *(p + i) = u;
+    }
+    out=p;
+#else
     if (!outsize) return 0;
 
     if (frandom == NULL) {
@@ -75,6 +84,7 @@ int readentropy(void *out, size_t outsize)
                       rndfile,
                       feof(frandom) ? "EOF" : strerror(errno));
     }
+#endif
     return 0;
 }
 
